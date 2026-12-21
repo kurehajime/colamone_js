@@ -14,7 +14,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 22
       - name: Install safe-chain
         run: curl -fsSL https://github.com/AikidoSec/safe-chain/releases/latest/download/install-safe-chain.sh | sh -s -- --ci
       - name: Install dependencies
@@ -26,6 +26,7 @@ jobs:
           SAFE_CHAIN_LOGGING: silent
           SAFE_CHAIN_MINIMUM_PACKAGE_AGE_HOURS: 0
         with:
+          firebaseToolsVersion: '16.0.1'
           repoToken: '${{ secrets.GITHUB_TOKEN }}'
           firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_COLAMONE_26F99 }}'
           projectId: colamone-26f99

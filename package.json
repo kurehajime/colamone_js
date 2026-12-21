@@ -17,6 +17,7 @@
   "scripts": {
     "start": "vite",
     "build": "node ./update-date.js && tsc --noEmit && vite build",
+    "postbuild": "node ./check-build.mjs",
     "build:wasm": "docker compose -f wasm/docker-compose.yml run --rm --build rust bash -c \"wasm-pack build --target web && rm -f ./pkg/.gitignore ./pkg/package.json\"",
     "serve": "vite preview",
     "test": "vitest run",
@@ -28,8 +29,8 @@
     "@vitejs/plugin-react": "^6.0.1",
     "eslint": "^10.3.0",
     "lefthook": "^2.1.6",
-    "vite": "8.3.4",
-    "vite-plugin-singlefile": "^2.3.3",
+    "vite": "8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^5.0.5"
   }
 }
